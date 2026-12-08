@@ -17,9 +17,9 @@ on routers and small gateways as well as on a Raspberry Pi or a server. The
 controller is also a library crate for anyone building Matter software in
 Rust.
 
-It exists because the established Matter controllers need a Node.js or
-Python runtime or a phone ecosystem, and there was no Matter controller in
-Rust that could run headless on small hardware.
+It exists to run Matter on low-power devices without Node.js, Python or a
+phone. The established controllers need one of those, which is too much for
+the routers and small gateways this is meant for.
 
 **[Documentation](https://oss.pulzr.net/matter-bridge/)** |
 **[Quick start](#quick-start)** |

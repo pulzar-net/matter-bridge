@@ -11,6 +11,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
   # The docs site: the Pulzr docs theme, Astro and Starlight, in one pull request.
   - package-ecosystem: npm
     directory: /docs
@@ -19,3 +22,6 @@ updates:
     groups:
       docs:
         patterns: ["*"]
+    ignore:
+      # @pulzr/docs-theme pins its peer to an exact version; it moves with the theme.
+      - dependency-name: "@scalar/api-reference"
