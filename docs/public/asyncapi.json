@@ -28,34 +28,33 @@
   "channels": {
     "bridgeState": {
       "address": "matter/bridge/state",
-      "description": "The bridge's availability, retained. `offline` is also the bridge's last will.",
       "messages": {
         "BridgeState": {
           "$ref": "#/components/messages/BridgeState"
         }
-      }
+      },
+      "description": "The bridge's availability, retained. `offline` is also the bridge's last will."
     },
     "bridgeInfo": {
       "address": "matter/bridge/info",
-      "description": "The bridge and its fabric, retained.",
       "messages": {
         "BridgeInfo": {
           "$ref": "#/components/messages/BridgeInfo"
         }
-      }
+      },
+      "description": "The bridge and its fabric, retained."
     },
     "bridgeDevices": {
       "address": "matter/bridge/devices",
-      "description": "Every commissioned device and its interview, retained.",
       "messages": {
         "BridgeDevices": {
           "$ref": "#/components/messages/BridgeDevices"
         }
-      }
+      },
+      "description": "Every commissioned device and its interview, retained."
     },
     "bridgeEvent": {
       "address": "matter/bridge/event",
-      "description": "Commissioning steps, device updates and removals, availability changes, Check-Ins and software update steps, as they happen. `type` names the event.",
       "messages": {
         "Commissioning": {
           "$ref": "#/components/messages/Commissioning"
@@ -75,11 +74,11 @@
         "Ota": {
           "$ref": "#/components/messages/Ota"
         }
-      }
+      },
+      "description": "Commissioning steps, device updates and removals, availability changes, Check-Ins and software update steps, as they happen. `type` names the event."
     },
     "deviceAvailability": {
       "address": "matter/{device}/availability",
-      "description": "Whether the bridge's subscription to a device holds, retained. Plain text.",
       "messages": {
         "DeviceAvailability": {
           "$ref": "#/components/messages/DeviceAvailability"
@@ -93,11 +92,11 @@
             "node_2"
           ]
         }
-      }
+      },
+      "description": "Whether the bridge's subscription to a device holds, retained. Plain text."
     },
     "attributeValue": {
       "address": "matter/{device}/{endpoint}/{cluster}/{attribute}",
-      "description": "An attribute's value as the device reports it, retained, updated by the bridge's subscription. An empty retained message clears it when the device is removed or renamed.",
       "messages": {
         "AttributeValue": {
           "$ref": "#/components/messages/AttributeValue"
@@ -132,11 +131,11 @@
             "current_level"
           ]
         }
-      }
+      },
+      "description": "An attribute's value as the device reports it, retained, updated by the bridge's subscription. An empty retained message clears it when the device is removed or renamed."
     },
     "attributeSet": {
       "address": "matter/{device}/{endpoint}/{cluster}/{attribute}/set",
-      "description": "Write an attribute.",
       "messages": {
         "AttributeWrite": {
           "$ref": "#/components/messages/AttributeWrite"
@@ -171,11 +170,11 @@
             "current_level"
           ]
         }
-      }
+      },
+      "description": "Write an attribute."
     },
     "clusterSet": {
       "address": "matter/{device}/{endpoint}/{cluster}/set",
-      "description": "Switch or dim a light or switch: `on_off/set` takes `ON`, `OFF` or `TOGGLE`, `level_control/set` a level from 0 to 254. Other clusters have no `set`.",
       "messages": {
         "ClusterSet": {
           "$ref": "#/components/messages/ClusterSet"
@@ -203,11 +202,11 @@
             "0xfff1fc01"
           ]
         }
-      }
+      },
+      "description": "Switch or dim a light or switch: `on_off/set` takes `ON`, `OFF` or `TOGGLE`, `level_control/set` a level from 0 to 254. Other clusters have no `set`."
     },
     "deviceEvent": {
       "address": "matter/{device}/{endpoint}/{cluster}/event/{event}",
-      "description": "An event the device reported.",
       "messages": {
         "DeviceEvent": {
           "$ref": "#/components/messages/DeviceEvent"
@@ -242,11 +241,11 @@
             "start_up"
           ]
         }
-      }
+      },
+      "description": "An event the device reported."
     },
     "command": {
       "address": "matter/{device}/{endpoint}/{cluster}/command/{command}",
-      "description": "Invoke a command on a device's endpoint.",
       "messages": {
         "CommandFields": {
           "$ref": "#/components/messages/CommandFields"
@@ -281,11 +280,11 @@
             "move_to_level"
           ]
         }
-      }
+      },
+      "description": "Invoke a command on a device's endpoint."
     },
     "commandResult": {
       "address": "matter/{device}/{endpoint}/{cluster}/command/{command}/result",
-      "description": "The outcome of a command sent on the `command` topic.",
       "messages": {
         "CommandResult": {
           "$ref": "#/components/messages/CommandResult"
@@ -320,281 +319,281 @@
             "move_to_level"
           ]
         }
-      }
+      },
+      "description": "The outcome of a command sent on the `command` topic."
     },
     "commissionRequest": {
       "address": "matter/bridge/request/commission",
-      "description": "Commission a device: found by its pairing code over DNS-SD, or over Bluetooth LE when the bridge has a Bluetooth controller.",
       "messages": {
         "CommissionRequest": {
           "$ref": "#/components/messages/CommissionRequest"
         }
-      }
+      },
+      "description": "Commission a device: found by its pairing code over DNS-SD, or over Bluetooth LE when the bridge has a Bluetooth controller."
     },
     "commissionResponse": {
       "address": "matter/bridge/response/commission",
-      "description": "The answer to `commission`.",
       "messages": {
         "CommissionResponse": {
           "$ref": "#/components/messages/CommissionResponse"
         }
-      }
+      },
+      "description": "The answer to `commission`."
     },
     "openCommissioningWindowRequest": {
       "address": "matter/bridge/request/open_commissioning_window",
-      "description": "Open a commissioning window on a device, so another ecosystem can add it too (multi-admin).",
       "messages": {
         "OpenCommissioningWindowRequest": {
           "$ref": "#/components/messages/OpenCommissioningWindowRequest"
         }
-      }
+      },
+      "description": "Open a commissioning window on a device, so another ecosystem can add it too (multi-admin)."
     },
     "openCommissioningWindowResponse": {
       "address": "matter/bridge/response/open_commissioning_window",
-      "description": "The answer to `open_commissioning_window`.",
       "messages": {
         "OpenCommissioningWindowResponse": {
           "$ref": "#/components/messages/OpenCommissioningWindowResponse"
         }
-      }
+      },
+      "description": "The answer to `open_commissioning_window`."
     },
     "readRequest": {
       "address": "matter/bridge/request/read",
-      "description": "Read attributes of a device.",
       "messages": {
         "ReadRequest": {
           "$ref": "#/components/messages/ReadRequest"
         }
-      }
+      },
+      "description": "Read attributes of a device."
     },
     "readResponse": {
       "address": "matter/bridge/response/read",
-      "description": "The answer to `read`.",
       "messages": {
         "ReadResponse": {
           "$ref": "#/components/messages/ReadResponse"
         }
-      }
+      },
+      "description": "The answer to `read`."
     },
     "writeRequest": {
       "address": "matter/bridge/request/write",
-      "description": "Write an attribute of a device.",
       "messages": {
         "WriteRequest": {
           "$ref": "#/components/messages/WriteRequest"
         }
-      }
+      },
+      "description": "Write an attribute of a device."
     },
     "writeResponse": {
       "address": "matter/bridge/response/write",
-      "description": "The answer to `write`.",
       "messages": {
         "WriteResponse": {
           "$ref": "#/components/messages/WriteResponse"
         }
-      }
+      },
+      "description": "The answer to `write`."
     },
     "invokeRequest": {
       "address": "matter/bridge/request/invoke",
-      "description": "Invoke a command on a device.",
       "messages": {
         "InvokeRequest": {
           "$ref": "#/components/messages/InvokeRequest"
         }
-      }
+      },
+      "description": "Invoke a command on a device."
     },
     "invokeResponse": {
       "address": "matter/bridge/response/invoke",
-      "description": "The answer to `invoke`.",
       "messages": {
         "InvokeResponse": {
           "$ref": "#/components/messages/InvokeResponse"
         }
-      }
+      },
+      "description": "The answer to `invoke`."
     },
     "addToGroupRequest": {
       "address": "matter/bridge/request/add_to_group",
-      "description": "Put an endpoint of a device in a group.",
       "messages": {
         "AddToGroupRequest": {
           "$ref": "#/components/messages/AddToGroupRequest"
         }
-      }
+      },
+      "description": "Put an endpoint of a device in a group."
     },
     "addToGroupResponse": {
       "address": "matter/bridge/response/add_to_group",
-      "description": "The answer to `add_to_group`.",
       "messages": {
         "AddToGroupResponse": {
           "$ref": "#/components/messages/AddToGroupResponse"
         }
-      }
+      },
+      "description": "The answer to `add_to_group`."
     },
     "removeFromGroupRequest": {
       "address": "matter/bridge/request/remove_from_group",
-      "description": "Take an endpoint of a device out of a group.",
       "messages": {
         "RemoveFromGroupRequest": {
           "$ref": "#/components/messages/RemoveFromGroupRequest"
         }
-      }
+      },
+      "description": "Take an endpoint of a device out of a group."
     },
     "removeFromGroupResponse": {
       "address": "matter/bridge/response/remove_from_group",
-      "description": "The answer to `remove_from_group`.",
       "messages": {
         "RemoveFromGroupResponse": {
           "$ref": "#/components/messages/RemoveFromGroupResponse"
         }
-      }
+      },
+      "description": "The answer to `remove_from_group`."
     },
     "groupInvokeRequest": {
       "address": "matter/bridge/request/group_invoke",
-      "description": "Send one multicast command to every member of a group.",
       "messages": {
         "GroupInvokeRequest": {
           "$ref": "#/components/messages/GroupInvokeRequest"
         }
-      }
+      },
+      "description": "Send one multicast command to every member of a group."
     },
     "groupInvokeResponse": {
       "address": "matter/bridge/response/group_invoke",
-      "description": "The answer to `group_invoke`.",
       "messages": {
         "GroupInvokeResponse": {
           "$ref": "#/components/messages/GroupInvokeResponse"
         }
-      }
+      },
+      "description": "The answer to `group_invoke`."
     },
     "interviewRequest": {
       "address": "matter/bridge/request/interview",
-      "description": "Read what a device is again.",
       "messages": {
         "InterviewRequest": {
           "$ref": "#/components/messages/InterviewRequest"
         }
-      }
+      },
+      "description": "Read what a device is again."
     },
     "interviewResponse": {
       "address": "matter/bridge/response/interview",
-      "description": "The answer to `interview`.",
       "messages": {
         "InterviewResponse": {
           "$ref": "#/components/messages/InterviewResponse"
         }
-      }
+      },
+      "description": "The answer to `interview`."
     },
     "renameRequest": {
       "address": "matter/bridge/request/rename",
-      "description": "Rename a device. Its topics move to the new name.",
       "messages": {
         "RenameRequest": {
           "$ref": "#/components/messages/RenameRequest"
         }
-      }
+      },
+      "description": "Rename a device. Its topics move to the new name."
     },
     "renameResponse": {
       "address": "matter/bridge/response/rename",
-      "description": "The answer to `rename`.",
       "messages": {
         "RenameResponse": {
           "$ref": "#/components/messages/RenameResponse"
         }
-      }
+      },
+      "description": "The answer to `rename`."
     },
     "removeRequest": {
       "address": "matter/bridge/request/remove",
-      "description": "Remove a device from the bridge's fabric and forget it.",
       "messages": {
         "RemoveRequest": {
           "$ref": "#/components/messages/RemoveRequest"
         }
-      }
+      },
+      "description": "Remove a device from the bridge's fabric and forget it."
     },
     "removeResponse": {
       "address": "matter/bridge/response/remove",
-      "description": "The answer to `remove`.",
       "messages": {
         "RemoveResponse": {
           "$ref": "#/components/messages/RemoveResponse"
         }
-      }
+      },
+      "description": "The answer to `remove`."
     },
     "discoverRequest": {
       "address": "matter/bridge/request/discover",
-      "description": "Look for devices that can be commissioned.",
       "messages": {
         "DiscoverRequest": {
           "$ref": "#/components/messages/DiscoverRequest"
         }
-      }
+      },
+      "description": "Look for devices that can be commissioned."
     },
     "discoverResponse": {
       "address": "matter/bridge/response/discover",
-      "description": "The answer to `discover`.",
       "messages": {
         "DiscoverResponse": {
           "$ref": "#/components/messages/DiscoverResponse"
         }
-      }
+      },
+      "description": "The answer to `discover`."
     },
     "devicesRequest": {
       "address": "matter/bridge/request/devices",
-      "description": "Publish `matter/bridge/devices` again.",
       "messages": {
         "DevicesRequest": {
           "$ref": "#/components/messages/DevicesRequest"
         }
-      }
+      },
+      "description": "Publish `matter/bridge/devices` again."
     },
     "devicesResponse": {
       "address": "matter/bridge/response/devices",
-      "description": "The answer to `devices`.",
       "messages": {
         "DevicesResponse": {
           "$ref": "#/components/messages/DevicesResponse"
         }
-      }
+      },
+      "description": "The answer to `devices`."
     },
     "otaImagesRequest": {
       "address": "matter/bridge/request/ota_images",
-      "description": "List the OTA images the bridge offers.",
       "messages": {
         "OtaImagesRequest": {
           "$ref": "#/components/messages/OtaImagesRequest"
         }
-      }
+      },
+      "description": "List the OTA images the bridge offers."
     },
     "otaImagesResponse": {
       "address": "matter/bridge/response/ota_images",
-      "description": "The answer to `ota_images`.",
       "messages": {
         "OtaImagesResponse": {
           "$ref": "#/components/messages/OtaImagesResponse"
         }
-      }
+      },
+      "description": "The answer to `ota_images`."
     },
     "otaUpdateRequest": {
       "address": "matter/bridge/request/ota_update",
-      "description": "Tell a device to ask the bridge for a software update now.",
       "messages": {
         "OtaUpdateRequest": {
           "$ref": "#/components/messages/OtaUpdateRequest"
         }
-      }
+      },
+      "description": "Tell a device to ask the bridge for a software update now."
     },
     "otaUpdateResponse": {
       "address": "matter/bridge/response/ota_update",
-      "description": "The answer to `ota_update`.",
       "messages": {
         "OtaUpdateResponse": {
           "$ref": "#/components/messages/OtaUpdateResponse"
         }
-      }
+      },
+      "description": "The answer to `ota_update`."
     },
     "homeAssistantDiscovery": {
       "address": "homeassistant/{component}/{device_key}/{entity}/config",
-      "description": "Home Assistant MQTT discovery: one retained config per entity, sent when a device is commissioned, interviewed or renamed, and when Home Assistant comes online. An empty retained message removes an entity. Only with `homeassistant.enabled`.",
       "messages": {
         "DiscoveryConfig": {
           "$ref": "#/components/messages/DiscoveryConfig"
@@ -623,16 +622,17 @@
             "1_402"
           ]
         }
-      }
+      },
+      "description": "Home Assistant MQTT discovery: one retained config per entity, sent when a device is commissioned, interviewed or renamed, and when Home Assistant comes online. An empty retained message removes an entity. Only with `homeassistant.enabled`."
     },
     "homeAssistantStatus": {
       "address": "homeassistant/status",
-      "description": "Home Assistant's birth and last will (`homeassistant.status_topic`). When it says `online`, the bridge publishes discovery again. Only with `homeassistant.enabled`.",
       "messages": {
         "HomeAssistantStatus": {
           "$ref": "#/components/messages/HomeAssistantStatus"
         }
-      }
+      },
+      "description": "Home Assistant's birth and last will (`homeassistant.status_topic`). When it says `online`, the bridge publishes discovery again. Only with `homeassistant.enabled`."
     }
   },
   "operations": {
@@ -642,7 +642,6 @@
         "$ref": "#/channels/bridgeState"
       },
       "summary": "The bridge is online or offline",
-      "description": "Published `online` on connecting and `offline` on stopping.",
       "messages": [
         {
           "$ref": "#/channels/bridgeState/messages/BridgeState"
@@ -653,7 +652,8 @@
           "qos": 1,
           "retain": true
         }
-      }
+      },
+      "description": "Published `online` on connecting and `offline` on stopping."
     },
     "publishBridgeInfo": {
       "action": "send",
@@ -661,7 +661,6 @@
         "$ref": "#/channels/bridgeInfo"
       },
       "summary": "The bridge's version and fabric",
-      "description": "Published on connecting.",
       "messages": [
         {
           "$ref": "#/channels/bridgeInfo/messages/BridgeInfo"
@@ -672,7 +671,8 @@
           "qos": 1,
           "retain": true
         }
-      }
+      },
+      "description": "Published on connecting."
     },
     "publishBridgeDevices": {
       "action": "send",
@@ -680,7 +680,6 @@
         "$ref": "#/channels/bridgeDevices"
       },
       "summary": "Every device and its interview",
-      "description": "Published on connecting and whenever a device is commissioned, interviewed, renamed or removed.",
       "messages": [
         {
           "$ref": "#/channels/bridgeDevices/messages/BridgeDevices"
@@ -691,7 +690,8 @@
           "qos": 1,
           "retain": true
         }
-      }
+      },
+      "description": "Published on connecting and whenever a device is commissioned, interviewed, renamed or removed."
     },
     "publishBridgeEvent": {
       "action": "send",
@@ -699,7 +699,6 @@
         "$ref": "#/channels/bridgeEvent"
       },
       "summary": "Something happened to a device",
-      "description": "Published as each event happens.",
       "messages": [
         {
           "$ref": "#/channels/bridgeEvent/messages/Commissioning"
@@ -725,7 +724,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published as each event happens."
     },
     "publishDeviceAvailability": {
       "action": "send",
@@ -733,7 +733,6 @@
         "$ref": "#/channels/deviceAvailability"
       },
       "summary": "The device is reachable or not",
-      "description": "Published when the bridge's subscription to the device starts or lapses.",
       "messages": [
         {
           "$ref": "#/channels/deviceAvailability/messages/DeviceAvailability"
@@ -744,7 +743,8 @@
           "qos": 1,
           "retain": true
         }
-      }
+      },
+      "description": "Published when the bridge's subscription to the device starts or lapses."
     },
     "publishAttributeValue": {
       "action": "send",
@@ -752,7 +752,6 @@
         "$ref": "#/channels/attributeValue"
       },
       "summary": "An attribute's value",
-      "description": "Published for each attribute in each subscription report, starting with the priming report.",
       "messages": [
         {
           "$ref": "#/channels/attributeValue/messages/AttributeValue"
@@ -763,7 +762,8 @@
           "qos": 1,
           "retain": true
         }
-      }
+      },
+      "description": "Published for each attribute in each subscription report, starting with the priming report."
     },
     "publishDeviceEvent": {
       "action": "send",
@@ -771,7 +771,6 @@
         "$ref": "#/channels/deviceEvent"
       },
       "summary": "An event the device reported",
-      "description": "Published for each event in a subscription report.",
       "messages": [
         {
           "$ref": "#/channels/deviceEvent/messages/DeviceEvent"
@@ -782,7 +781,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published for each event in a subscription report."
     },
     "publishCommandResult": {
       "action": "send",
@@ -790,7 +790,6 @@
         "$ref": "#/channels/commandResult"
       },
       "summary": "The command's response, or its error",
-      "description": "Published once per command.",
       "messages": [
         {
           "$ref": "#/channels/commandResult/messages/CommandResult"
@@ -801,7 +800,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per command."
     },
     "publishDiscovery": {
       "action": "send",
@@ -809,7 +809,6 @@
         "$ref": "#/channels/homeAssistantDiscovery"
       },
       "summary": "A Home Assistant entity",
-      "description": "Published per entity.",
       "messages": [
         {
           "$ref": "#/channels/homeAssistantDiscovery/messages/DiscoveryConfig"
@@ -820,7 +819,8 @@
           "qos": 1,
           "retain": true
         }
-      }
+      },
+      "description": "Published per entity."
     },
     "receiveAttributeSet": {
       "action": "receive",
@@ -828,7 +828,6 @@
         "$ref": "#/channels/attributeSet"
       },
       "summary": "Write an attribute",
-      "description": "JSON in the form the attribute is published in; text that is not JSON is a string.",
       "messages": [
         {
           "$ref": "#/channels/attributeSet/messages/AttributeWrite"
@@ -838,7 +837,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "JSON in the form the attribute is published in; text that is not JSON is a string."
     },
     "receiveClusterSet": {
       "action": "receive",
@@ -846,7 +846,6 @@
         "$ref": "#/channels/clusterSet"
       },
       "summary": "Switch or dim an endpoint",
-      "description": "Plain text or JSON.",
       "messages": [
         {
           "$ref": "#/channels/clusterSet/messages/ClusterSet"
@@ -856,7 +855,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Plain text or JSON."
     },
     "receiveCommand": {
       "action": "receive",
@@ -864,7 +864,6 @@
         "$ref": "#/channels/command"
       },
       "summary": "Invoke a command",
-      "description": "The result comes on the `result` topic.",
       "messages": [
         {
           "$ref": "#/channels/command/messages/CommandFields"
@@ -874,7 +873,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "The result comes on the `result` topic."
     },
     "receiveHomeAssistantStatus": {
       "action": "receive",
@@ -882,7 +882,6 @@
         "$ref": "#/channels/homeAssistantStatus"
       },
       "summary": "Home Assistant started or stopped",
-      "description": "Read only with `homeassistant.enabled`.",
       "messages": [
         {
           "$ref": "#/channels/homeAssistantStatus/messages/HomeAssistantStatus"
@@ -892,7 +891,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read only with `homeassistant.enabled`."
     },
     "receiveCommission": {
       "action": "receive",
@@ -900,7 +900,6 @@
         "$ref": "#/channels/commissionRequest"
       },
       "summary": "Commission a device",
-      "description": "Read on `matter/bridge/request/commission`; any other field is ignored. Answered once on `matter/bridge/response/commission`.",
       "messages": [
         {
           "$ref": "#/channels/commissionRequest/messages/CommissionRequest"
@@ -910,7 +909,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/commission`; any other field is ignored. Answered once on `matter/bridge/response/commission`."
     },
     "sendCommission": {
       "action": "send",
@@ -918,7 +918,6 @@
         "$ref": "#/channels/commissionResponse"
       },
       "summary": "The device is commissioned",
-      "description": "Published once per `commission` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/commissionResponse/messages/CommissionResponse"
@@ -929,7 +928,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `commission` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveOpenCommissioningWindow": {
       "action": "receive",
@@ -937,7 +937,6 @@
         "$ref": "#/channels/openCommissioningWindowRequest"
       },
       "summary": "Let another ecosystem add a device",
-      "description": "Read on `matter/bridge/request/open_commissioning_window`; any other field is ignored. Answered once on `matter/bridge/response/open_commissioning_window`.",
       "messages": [
         {
           "$ref": "#/channels/openCommissioningWindowRequest/messages/OpenCommissioningWindowRequest"
@@ -947,7 +946,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/open_commissioning_window`; any other field is ignored. Answered once on `matter/bridge/response/open_commissioning_window`."
     },
     "sendOpenCommissioningWindow": {
       "action": "send",
@@ -955,7 +955,6 @@
         "$ref": "#/channels/openCommissioningWindowResponse"
       },
       "summary": "The window is open, with its pairing code",
-      "description": "Published once per `open_commissioning_window` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/openCommissioningWindowResponse/messages/OpenCommissioningWindowResponse"
@@ -966,7 +965,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `open_commissioning_window` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveRead": {
       "action": "receive",
@@ -974,7 +974,6 @@
         "$ref": "#/channels/readRequest"
       },
       "summary": "Read attributes",
-      "description": "Read on `matter/bridge/request/read`; any other field is ignored. Answered once on `matter/bridge/response/read`.",
       "messages": [
         {
           "$ref": "#/channels/readRequest/messages/ReadRequest"
@@ -984,7 +983,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/read`; any other field is ignored. Answered once on `matter/bridge/response/read`."
     },
     "sendRead": {
       "action": "send",
@@ -992,7 +992,6 @@
         "$ref": "#/channels/readResponse"
       },
       "summary": "The attributes' values",
-      "description": "Published once per `read` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/readResponse/messages/ReadResponse"
@@ -1003,7 +1002,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `read` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveWrite": {
       "action": "receive",
@@ -1011,7 +1011,6 @@
         "$ref": "#/channels/writeRequest"
       },
       "summary": "Write an attribute",
-      "description": "Read on `matter/bridge/request/write`; any other field is ignored. Answered once on `matter/bridge/response/write`.",
       "messages": [
         {
           "$ref": "#/channels/writeRequest/messages/WriteRequest"
@@ -1021,7 +1020,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/write`; any other field is ignored. Answered once on `matter/bridge/response/write`."
     },
     "sendWrite": {
       "action": "send",
@@ -1029,7 +1029,6 @@
         "$ref": "#/channels/writeResponse"
       },
       "summary": "The attribute is written",
-      "description": "Published once per `write` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/writeResponse/messages/WriteResponse"
@@ -1040,7 +1039,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `write` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveInvoke": {
       "action": "receive",
@@ -1048,7 +1048,6 @@
         "$ref": "#/channels/invokeRequest"
       },
       "summary": "Invoke a command",
-      "description": "Read on `matter/bridge/request/invoke`; any other field is ignored. Answered once on `matter/bridge/response/invoke`.",
       "messages": [
         {
           "$ref": "#/channels/invokeRequest/messages/InvokeRequest"
@@ -1058,7 +1057,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/invoke`; any other field is ignored. Answered once on `matter/bridge/response/invoke`."
     },
     "sendInvoke": {
       "action": "send",
@@ -1066,7 +1066,6 @@
         "$ref": "#/channels/invokeResponse"
       },
       "summary": "The command's response",
-      "description": "Published once per `invoke` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/invokeResponse/messages/InvokeResponse"
@@ -1077,7 +1076,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `invoke` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveAddToGroup": {
       "action": "receive",
@@ -1085,7 +1085,6 @@
         "$ref": "#/channels/addToGroupRequest"
       },
       "summary": "Put an endpoint in a group",
-      "description": "Read on `matter/bridge/request/add_to_group`; any other field is ignored. Answered once on `matter/bridge/response/add_to_group`.",
       "messages": [
         {
           "$ref": "#/channels/addToGroupRequest/messages/AddToGroupRequest"
@@ -1095,7 +1094,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/add_to_group`; any other field is ignored. Answered once on `matter/bridge/response/add_to_group`."
     },
     "sendAddToGroup": {
       "action": "send",
@@ -1103,7 +1103,6 @@
         "$ref": "#/channels/addToGroupResponse"
       },
       "summary": "The endpoint is in the group",
-      "description": "Published once per `add_to_group` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/addToGroupResponse/messages/AddToGroupResponse"
@@ -1114,7 +1113,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `add_to_group` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveRemoveFromGroup": {
       "action": "receive",
@@ -1122,7 +1122,6 @@
         "$ref": "#/channels/removeFromGroupRequest"
       },
       "summary": "Take an endpoint out of a group",
-      "description": "Read on `matter/bridge/request/remove_from_group`; any other field is ignored. Answered once on `matter/bridge/response/remove_from_group`.",
       "messages": [
         {
           "$ref": "#/channels/removeFromGroupRequest/messages/RemoveFromGroupRequest"
@@ -1132,7 +1131,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/remove_from_group`; any other field is ignored. Answered once on `matter/bridge/response/remove_from_group`."
     },
     "sendRemoveFromGroup": {
       "action": "send",
@@ -1140,7 +1140,6 @@
         "$ref": "#/channels/removeFromGroupResponse"
       },
       "summary": "The endpoint left the group",
-      "description": "Published once per `remove_from_group` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/removeFromGroupResponse/messages/RemoveFromGroupResponse"
@@ -1151,7 +1150,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `remove_from_group` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveGroupInvoke": {
       "action": "receive",
@@ -1159,7 +1159,6 @@
         "$ref": "#/channels/groupInvokeRequest"
       },
       "summary": "Send a command to a group",
-      "description": "Read on `matter/bridge/request/group_invoke`; any other field is ignored. Answered once on `matter/bridge/response/group_invoke`.",
       "messages": [
         {
           "$ref": "#/channels/groupInvokeRequest/messages/GroupInvokeRequest"
@@ -1169,7 +1168,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/group_invoke`; any other field is ignored. Answered once on `matter/bridge/response/group_invoke`."
     },
     "sendGroupInvoke": {
       "action": "send",
@@ -1177,7 +1177,6 @@
         "$ref": "#/channels/groupInvokeResponse"
       },
       "summary": "The group command is sent",
-      "description": "Published once per `group_invoke` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/groupInvokeResponse/messages/GroupInvokeResponse"
@@ -1188,7 +1187,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `group_invoke` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveInterview": {
       "action": "receive",
@@ -1196,7 +1196,6 @@
         "$ref": "#/channels/interviewRequest"
       },
       "summary": "Interview a device again",
-      "description": "Read on `matter/bridge/request/interview`; any other field is ignored. Answered once on `matter/bridge/response/interview`.",
       "messages": [
         {
           "$ref": "#/channels/interviewRequest/messages/InterviewRequest"
@@ -1206,7 +1205,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/interview`; any other field is ignored. Answered once on `matter/bridge/response/interview`."
     },
     "sendInterview": {
       "action": "send",
@@ -1214,7 +1214,6 @@
         "$ref": "#/channels/interviewResponse"
       },
       "summary": "The device, interviewed",
-      "description": "Published once per `interview` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/interviewResponse/messages/InterviewResponse"
@@ -1225,7 +1224,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `interview` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveRename": {
       "action": "receive",
@@ -1233,7 +1233,6 @@
         "$ref": "#/channels/renameRequest"
       },
       "summary": "Rename a device",
-      "description": "Read on `matter/bridge/request/rename`; any other field is ignored. Answered once on `matter/bridge/response/rename`.",
       "messages": [
         {
           "$ref": "#/channels/renameRequest/messages/RenameRequest"
@@ -1243,7 +1242,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/rename`; any other field is ignored. Answered once on `matter/bridge/response/rename`."
     },
     "sendRename": {
       "action": "send",
@@ -1251,7 +1251,6 @@
         "$ref": "#/channels/renameResponse"
       },
       "summary": "The device is renamed",
-      "description": "Published once per `rename` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/renameResponse/messages/RenameResponse"
@@ -1262,7 +1261,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `rename` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveRemove": {
       "action": "receive",
@@ -1270,7 +1270,6 @@
         "$ref": "#/channels/removeRequest"
       },
       "summary": "Remove a device",
-      "description": "Read on `matter/bridge/request/remove`; any other field is ignored. Answered once on `matter/bridge/response/remove`.",
       "messages": [
         {
           "$ref": "#/channels/removeRequest/messages/RemoveRequest"
@@ -1280,7 +1279,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/remove`; any other field is ignored. Answered once on `matter/bridge/response/remove`."
     },
     "sendRemove": {
       "action": "send",
@@ -1288,7 +1288,6 @@
         "$ref": "#/channels/removeResponse"
       },
       "summary": "The device is removed",
-      "description": "Published once per `remove` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/removeResponse/messages/RemoveResponse"
@@ -1299,7 +1298,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `remove` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveDiscover": {
       "action": "receive",
@@ -1307,7 +1307,6 @@
         "$ref": "#/channels/discoverRequest"
       },
       "summary": "Look for commissionable devices",
-      "description": "Read on `matter/bridge/request/discover`; any other field is ignored. Answered once on `matter/bridge/response/discover`.",
       "messages": [
         {
           "$ref": "#/channels/discoverRequest/messages/DiscoverRequest"
@@ -1317,7 +1316,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/discover`; any other field is ignored. Answered once on `matter/bridge/response/discover`."
     },
     "sendDiscover": {
       "action": "send",
@@ -1325,7 +1325,6 @@
         "$ref": "#/channels/discoverResponse"
       },
       "summary": "The commissionable devices seen",
-      "description": "Published once per `discover` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/discoverResponse/messages/DiscoverResponse"
@@ -1336,7 +1335,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `discover` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveDevices": {
       "action": "receive",
@@ -1344,7 +1344,6 @@
         "$ref": "#/channels/devicesRequest"
       },
       "summary": "List the devices",
-      "description": "Read on `matter/bridge/request/devices`; any other field is ignored. Answered once on `matter/bridge/response/devices`.",
       "messages": [
         {
           "$ref": "#/channels/devicesRequest/messages/DevicesRequest"
@@ -1354,7 +1353,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/devices`; any other field is ignored. Answered once on `matter/bridge/response/devices`."
     },
     "sendDevices": {
       "action": "send",
@@ -1362,7 +1362,6 @@
         "$ref": "#/channels/devicesResponse"
       },
       "summary": "Every device",
-      "description": "Published once per `devices` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/devicesResponse/messages/DevicesResponse"
@@ -1373,7 +1372,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `devices` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveOtaImages": {
       "action": "receive",
@@ -1381,7 +1381,6 @@
         "$ref": "#/channels/otaImagesRequest"
       },
       "summary": "List the software update images",
-      "description": "Read on `matter/bridge/request/ota_images`; any other field is ignored. Answered once on `matter/bridge/response/ota_images`.",
       "messages": [
         {
           "$ref": "#/channels/otaImagesRequest/messages/OtaImagesRequest"
@@ -1391,7 +1390,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/ota_images`; any other field is ignored. Answered once on `matter/bridge/response/ota_images`."
     },
     "sendOtaImages": {
       "action": "send",
@@ -1399,7 +1399,6 @@
         "$ref": "#/channels/otaImagesResponse"
       },
       "summary": "The images offered",
-      "description": "Published once per `ota_images` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/otaImagesResponse/messages/OtaImagesResponse"
@@ -1410,7 +1409,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `ota_images` request, when it is done or has failed, echoing its `transaction`."
     },
     "receiveOtaUpdate": {
       "action": "receive",
@@ -1418,7 +1418,6 @@
         "$ref": "#/channels/otaUpdateRequest"
       },
       "summary": "Update a device's software",
-      "description": "Read on `matter/bridge/request/ota_update`; any other field is ignored. Answered once on `matter/bridge/response/ota_update`.",
       "messages": [
         {
           "$ref": "#/channels/otaUpdateRequest/messages/OtaUpdateRequest"
@@ -1428,7 +1427,8 @@
         "mqtt": {
           "qos": 1
         }
-      }
+      },
+      "description": "Read on `matter/bridge/request/ota_update`; any other field is ignored. Answered once on `matter/bridge/response/ota_update`."
     },
     "sendOtaUpdate": {
       "action": "send",
@@ -1436,7 +1436,6 @@
         "$ref": "#/channels/otaUpdateResponse"
       },
       "summary": "The image the device will be offered",
-      "description": "Published once per `ota_update` request, when it is done or has failed, echoing its `transaction`.",
       "messages": [
         {
           "$ref": "#/channels/otaUpdateResponse/messages/OtaUpdateResponse"
@@ -1447,7 +1446,8 @@
           "qos": 1,
           "retain": false
         }
-      }
+      },
+      "description": "Published once per `ota_update` request, when it is done or has failed, echoing its `transaction`."
     }
   },
   "components": {
@@ -1461,6 +1461,7 @@
           "type": "object",
           "properties": {
             "state": {
+              "description": "`online` while the bridge runs, `offline` once it stops or its\nconnection drops.",
               "$ref": "#/components/schemas/Availability"
             }
           },
@@ -1550,6 +1551,7 @@
               "minimum": 0
             },
             "step": {
+              "description": "The step it reached.",
               "$ref": "#/components/schemas/CommissionStep"
             }
           },
@@ -1574,6 +1576,7 @@
               "const": "node_updated"
             },
             "node": {
+              "description": "The device as it is now.",
               "$ref": "#/components/schemas/Device"
             }
           },
@@ -1686,6 +1689,7 @@
               "minimum": 0
             },
             "step": {
+              "description": "The step.",
               "$ref": "#/components/schemas/OtaStep"
             },
             "version": {
@@ -1710,6 +1714,9 @@
         "summary": "The device is reachable or not",
         "contentType": "text/plain",
         "payload": {
+          "description": "A device's availability, retained on `<device>/availability`: `online`\nwhile the bridge's subscription to it holds, `offline` once it lapses.\nPlain text, not JSON.",
+          "title": "DeviceAvailability",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
           "$ref": "#/components/schemas/Availability"
         }
       },
@@ -1760,6 +1767,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -1802,6 +1810,7 @@
               "description": "The entity id Home Assistant derives: `<device>_<endpoint>_<cluster>`."
             },
             "device": {
+              "description": "The device the entity belongs to.",
               "$ref": "#/components/schemas/DiscoveryDevice"
             },
             "availability": {
@@ -1967,6 +1976,9 @@
         "summary": "Home Assistant started or stopped",
         "contentType": "text/plain",
         "payload": {
+          "description": "Home Assistant's birth and last will, on `homeassistant/status`\n(`homeassistant.status_topic`). When it says `online`, the bridge\npublishes discovery again. Plain text, not JSON.",
+          "title": "HomeAssistantStatus",
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
           "$ref": "#/components/schemas/Availability"
         }
       },
@@ -2058,6 +2070,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2134,6 +2147,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2234,6 +2248,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2285,9 +2300,11 @@
               "maximum": 65535
             },
             "cluster": {
+              "description": "The cluster, by name or id.",
               "$ref": "#/components/schemas/Id"
             },
             "attribute": {
+              "description": "The attribute, by name or id.",
               "$ref": "#/components/schemas/Id"
             },
             "value": {
@@ -2329,6 +2346,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2374,9 +2392,11 @@
               "maximum": 65535
             },
             "cluster": {
+              "description": "The cluster, by name or id.",
               "$ref": "#/components/schemas/Id"
             },
             "command": {
+              "description": "The command, by name or id.",
               "$ref": "#/components/schemas/Id"
             },
             "fields": {
@@ -2418,6 +2438,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2499,6 +2520,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2573,6 +2595,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2614,9 +2637,11 @@
               "maximum": 65535
             },
             "cluster": {
+              "description": "The cluster, by name or id.",
               "$ref": "#/components/schemas/Id"
             },
             "command": {
+              "description": "The command, by name or id.",
               "$ref": "#/components/schemas/Id"
             },
             "fields": {
@@ -2646,6 +2671,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2704,6 +2730,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2774,6 +2801,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2844,6 +2872,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2913,6 +2942,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -2970,6 +3000,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -3027,6 +3058,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -3091,6 +3123,7 @@
           "type": "object",
           "properties": {
             "status": {
+              "description": "`ok` or `error`.",
               "$ref": "#/components/schemas/Status"
             },
             "data": {
@@ -3154,6 +3187,7 @@
             "description": "The name it is published under: given at commissioning or with\n`rename`, `node_<node id>` otherwise."
           },
           "basic": {
+            "description": "What its Basic Information cluster says.",
             "$ref": "#/components/schemas/BasicInfo"
           },
           "endpoints": {

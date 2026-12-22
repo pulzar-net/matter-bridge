@@ -103,11 +103,8 @@ bridges follow the same pattern:
 - **Doc comments are the descriptions.** Each field's `///` comment becomes
   its description in the reference, so write them for the person reading it:
   units, ranges, when a value is `null`.
-- **Name tagged-enum variants one by one** with `#[serde(rename = "...")]`,
-  not `rename_all`. asyncapi-rust 0.5 splits a tagged enum into one message
-  per variant only for explicit renames (mlilback/asyncapi-rust#25). A
-  payload that is a bare string goes in a `#[serde(transparent)]` newtype,
-  so it becomes one message rather than one per variant.
+- **A payload that is a bare string** goes in a `#[serde(transparent)]`
+  newtype, so it becomes one message rather than one per variant.
 - **The generator is a test** with `required-features`
   (`crates/matter-bridge/tests/asyncapi.rs`). It holds the
   `#[derive(AsyncApi)]` struct with servers, channels, operations and MQTT
@@ -124,14 +121,13 @@ bridges follow the same pattern:
   page keeps the explanations and links to the reference, with no
   hand-maintained field tables.
 - **The dependency is upstream asyncapi-rust**, as
-  `asyncapi-rust = { version = "0.5", optional = true }`, and that line never
-  changes. When upstream lacks something the reference needs, the fix goes
-  to the `pulzar-net/asyncapi-rust` fork, which is never published, and the
-  workspace pins the fork with `[patch.crates-io]` at a fixed revision for
-  `asyncapi-rust`, `asyncapi-rust-codegen` and `asyncapi-rust-models`. The
-  same fix is offered upstream as a pull request, and the patch goes once a
-  release has it. `cargo publish` ignores patches and the published crate
-  only uses the feature's derives, so publishing is unaffected.
+  `asyncapi-rust = { version = "0.6", optional = true }`. When upstream lacks
+  something the reference needs, the fix goes upstream as a pull request. If
+  the reference can't wait for a release, the workspace pins a `pulzar-net`
+  fork with `[patch.crates-io]` at a fixed revision for `asyncapi-rust`,
+  `asyncapi-rust-codegen` and `asyncapi-rust-models`, and the patch goes once
+  a release has the fix. `cargo publish` ignores patches and the published
+  crate only uses the feature's derives, so publishing is unaffected.
 
 ## Fuzz
 
